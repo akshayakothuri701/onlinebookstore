@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator</title>
+</head>
+<body>
+    <h1>BMI Calculator</h1>
+
+    <form action="{% url 'bmi' %}" method="post">
+        {% csrf_token %}
+        <input type="number" name="height" placeholder="Height (cm)" step="0.1" required>
+        <br>
+        <br>
+        <input type="number" name="weight" placeholder="Weight (kg)" step="0.1" required>
+        <br>
+        <br>
+        <button type="submit">Calculate BMI</button>
+    </form>
+
+    {% if bmi_result %}
+        <h2>Your BMI Category: {{ bmi_result }}</h2>
+    {% endif %}
+
+</body>
+</html>

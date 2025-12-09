@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ type|title }} New Arrivals</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<header class="header">
+    <div class="logo"><h1>𝓛𝓾𝓶𝓲𝓷𝓸𝓾𝓼 𝓟𝓪𝓰𝓮𝓼</h1></div>
+    <nav class="navbar">
+        <ul>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'categories' %}">Categories</a></li>
+            <li><a href="{% url 'best_sellers' %}">Best Sellers</a></li>
+            <li class="dropdown">
+                <a href="{% url 'new_arrivals' %}">New Arrivals ▾</a>
+                <div class="dropdown-content">
+                    <a href="{% url 'new_arrivals_type' 'latest-fiction' %}">Latest Fiction</a>
+                    <a href="{% url 'new_arrivals_type' 'latest-non-fiction' %}">Latest Non-Fiction</a>
+                    <a href="{% url 'new_arrivals_type' 'new-academic' %}">New Academic Books</a>
+                </div>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>{{ type|title }} New Arrivals</h2>
+    <p>Books under {{ type }} new arrivals will be displayed here.</p>
+</section>
+
+</body>
+</html>

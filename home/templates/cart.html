@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - Day Dreamers BookStore</title>
+    <link rel="stylesheet" href="{% static 'styles1.css' %}">
+</head>
+<body>
+
+<!-- -------------------- HEADER / NAVIGATION ----------------------->
+<header class="header">
+    <div class="logo">
+        <h1>𝓛𝓾𝓶𝓲𝓷𝓸𝓾𝓼 𝓟𝓪𝓰𝓮𝓼</h1>
+    </div>
+
+    <nav class="navbar">
+        <ul>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li class="dropdown">
+                <a href="#">Cart 🛒 ▾</a>
+                <div class="dropdown-content">
+                    <a href="{% url 'view_cart' %}">View Cart</a>
+                    <a href="{% url 'saved_items' %}">Saved Items</a>
+                    <a href="{% url 'wishlist' %}">Wishlist</a>
+                </div>
+            </li>
+            <li><a href="{% url 'categories' %}">Categories</a></li>
+            <li><a href="{% url 'best_sellers' %}">Best Sellers</a></li>
+            <li><a href="{% url 'new_arrivals' %}">New Arrivals</a></li>
+            <li><a href="{% url 'login_page' %}">Login</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- -------------------- CART CONTENT -------------------- -->
+<section class="cart-section">
+    <h2>Shopping Cart</h2>
+
+    {% if cart_items %}
+    <table class="cart-table">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in cart_items %}
+            <tr>
+                <td>{{ item.name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>₹{{ item.price }}</td>
+                <td>${{ item.total }}</td>
+
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="cart-summary">
+        <p><strong>Total: ₹{{ cart_total }}</strong></p>
+        <button class="btn-checkout">Proceed to Checkout</button>
+    </div>
+    {% else %}
+    <div class="empty-cart">
+        <p>🛒 Your cart is empty!</p>
+        <a href="{% url 'categories' %}">Shop Now</a>
+    </div>
+    {% endif %}
+</section>
+
+</body>
+</html>

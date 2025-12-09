@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Day Dreamers BookStore</title>
+    <link rel="stylesheet" href="{% static 'styles1.css' %}">
+</head>
+<body>
+
+<!-- -------------------- HEADER -------------------- -->
+<header class="header">
+    <div class="logo">
+        <h1>𝓛𝓾𝓶𝓲𝓷𝓸𝓾𝓼 𝓟𝓪𝓰𝓮𝓼</h1>
+    </div>
+</header>
+
+<!-- -------------------- REGISTRATION SECTION -------------------- -->
+<section class="register-section">
+        <h2>Create Your Account</h2>
+
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li class="{{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <form id="registerForm" action="{% url 'register_user' %}" method="POST" onsubmit="return validateRegister()">
+                {% csrf_token %}
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" placeholder="Enter username" required autofocus>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+                <label for="password1">Password:</label>
+                <input type="password" id="password1" name="password1" placeholder="Enter password" required>
+
+                <label for="password2">Confirm Password:</label>
+                <input type="password" id="password2" name="password2" placeholder="Confirm password" required>
+
+                <div id="clientError" style="color:#b00020; margin:8px 0; display:none;"></div>
+
+                <button type="submit">Register</button>
+        </form>
+
+    <p class="login-text">
+        Already have an account? <a href="{% url 'login_page' %}">Login Here</a>
+    </p>
+</section>
+
+<!-- -------------------- FOOTER -------------------- -->
+<footer class="footer">
+    <p>© 2025 Day Dreamers BookStore</p>
+</footer>
+
+<script>
+function validateRegister(){
+    const p1 = document.getElementById('password1').value || '';
+    const p2 = document.getElementById('password2').value || '';
+    const err = document.getElementById('clientError');
+    if(err){ err.style.display = 'none'; err.textContent = ''; }
+
+    if(p1.length < 6){
+        if(err){ err.style.display = 'block'; err.textContent = 'Password must be at least 6 characters long.'; }
+        return false;
+    }
+    if(p1 !== p2){
+        if(err){ err.style.display = 'block'; err.textContent = 'Passwords do not match.'; }
+        return false;
+    }
+    return true;
+}
+</script>
+
+</body>
+</html>

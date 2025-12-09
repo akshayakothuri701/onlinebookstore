@@ -1,0 +1,545 @@
+/* -------- GLOBAL -------- */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 0;
+    color: #333333;
+}
+
+/* Make headings dark by default so they're readable on light backgrounds */
+h1, h2, h3 {
+    color: #222222;
+}
+
+/* Make headings inside normal content sections dark for readability */
+section h2, section h3, .categories h2, .featured h2, .new-arrivals h2 {
+    color: #222;
+}
+
+/* Keep hero headings white */
+section.hero h1,
+section.hero h2 {
+    color: #ffffff;
+}
+
+section {
+    padding: 25px;
+    margin: 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* -------- HEADER -------- */
+header.header {
+    background-color:#00c8ff;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Header layout: left logo, center nav, right account/icons */
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.header-inner .left { flex: 0 0 auto; }
+.header-inner .center { flex: 1 1 auto; }
+.header-inner .right { flex: 0 0 auto; display:flex; align-items:center; gap:12px; }
+
+.account-area { color: white; display:flex; align-items:center; gap:12px; }
+.welcome-text { font-weight:600; }
+.header-icons { display:flex; gap:8px; }
+.icon-btn { display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:8px; text-decoration:none; color:white; font-size:18px; }
+.icon-btn.cart-icon { background: rgba(255,255,255,0.12); }
+.icon-btn.wishlist-icon { background: rgba(255,255,255,0.12); }
+.icon-btn:hover { background: rgba(255,255,255,0.2); }
+/* small adjustments for header icon images */
+.header-icons img { display:block; width:20px; height:20px; }
+
+header .search-bar input {
+    padding: 8px;
+    border-radius: 4px;
+    border: none;
+}
+
+header .search-bar button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    background-color: #f39c12;
+    color: white;
+    cursor: pointer;
+}
+
+header .search-bar button:hover {
+    background-color: #d68910;
+}
+
+/* -------- NAVBAR -------- */
+.navbar ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+.navbar ul li {
+    position: relative;
+}
+
+.navbar ul li a {
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 8px 12px;
+    display: block;
+}
+
+.navbar ul li a:hover {
+    background-color: #34495e;
+    border-radius: 5px;
+}
+
+/* -------- DROPDOWN FIX -------- */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #ffffff;
+    min-width: 180px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    border-radius: 6px;
+    z-index: 999;
+}
+
+.dropdown-content a {
+    color: #000000 !important;
+    padding: 8px 12px;
+    text-decoration: none;
+    display: block;
+    font-size: 14px;
+    background-color: #ffffff;
+}
+
+.dropdown-content a:hover {
+    background-color: #f1f1f1;
+    color: #000000 !important;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* -------- HERO -------- */
+section.hero {
+    text-align: center;
+    background: linear-gradient(to right, #7f8c8d, #bdc3c7);
+    color: white;
+}
+
+section.hero button {
+    background-color: #f39c12;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin-top: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+section.hero button:hover {
+    background-color: #d68910;
+}
+
+/* -------- SLIDER -------- */
+.slider {
+    width: 100%;
+    height: 320px;
+    margin-top: 20px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.slide img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.slide {
+    display: none;
+}
+
+/* -------- CATEGORIES -------- */
+.category-box {
+    display: inline-block;
+    padding: 15px 25px;
+    margin: 10px;
+    background-color: #3498db;
+    color: white;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.category-box:hover {
+    background-color: #2980b9;
+}
+
+/* -------- BOOK GRID -------- */
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+/* Horizontal variant used on category pages to present a single row */
+.books-grid.horizontal {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 12px;
+}
+
+.books-grid.horizontal .book-card {
+    min-width: 220px;
+    flex: 0 0 auto;
+}
+
+.book-card {
+    background-color: #ffffff;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+}
+
+.book-card:hover {
+    transform: scale(1.03);
+}
+
+.book-card h3 {
+    margin-top: 10px;
+    font-size: 18px;
+}
+
+.book-card p {
+    color: #666;
+    margin: 8px 0;
+}
+
+.book-cover {
+    width: 120px;
+    height: 170px;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
+    border-radius: 6px;
+}
+
+.book-cover.placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    background: #f0f0f0;
+    color: #777;
+}
+
+/* -------- AUTHORS GALLERY -------- */
+.authors {
+    margin: 18px 20px;
+    padding: 18px;
+    background: #ffffff;
+    border-radius: 8px;
+}
+.authors-row {
+    display:flex;
+    gap:18px;
+    align-items:center;
+    justify-content:flex-start;
+    overflow-x:auto;
+}
+.author-card { text-align:center; min-width:100px; }
+.author-photo { width:88px; height:88px; border-radius:50%; object-fit:cover; display:block; margin:0 auto 8px; border:3px solid #fff; box-shadow:0 2px 6px rgba(0,0,0,0.08); }
+.author-name { font-size:14px; color:#333; }
+
+.book-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.book-buttons button {
+    flex: 1;
+    padding: 6px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+.book-buttons form {
+    flex: 1;
+    margin: 0 2px;
+}
+
+.book-buttons form button {
+    width: 100%;
+}
+
+.btn-cart { background-color: #00c8ff; }
+.btn-buy { background-color: #fc8506; }
+
+.btn-cart:hover { background-color: #00aee0; }
+.btn-buy:hover { background-color: #fc8506; }
+
+/* -------- FOOTER -------- */
+footer.footer {
+    text-align: center;
+    background-color: #2c3e50;
+    padding: 15px;
+    color: white;
+    margin-top: 30px;
+}
+
+/* Ensure footer navigation links are always white for contrast */
+footer.footer nav a {
+    color: #ffffff !important;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+footer.footer nav a:hover {
+    text-decoration: underline;
+}
+
+/* ====================================================
+   🔥 ADDED SECTION (only new code, nothing modified)
+   Styling for the NEW navigation pages (categories,
+   best sellers, new arrivals, cart, login)
+==================================================== */
+
+/* Page Titles */
+.page-title {
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+/* Category list page */
+.category-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.category-item {
+    background: #08e3f7;
+    color: black;
+    padding: 15px 25px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.category-item:hover {
+    background: #06c5d6;
+}
+
+/* Login pages */
+.login-container {
+    max-width: 420px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.login-container input {
+    width: 100%;
+    padding: 10px;
+    margin: 12px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.login-container button {
+    width: 100%;
+    padding: 10px;
+    background: #08e3f7;
+    color: black;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.login-container button:hover {
+    background: #07c8db;
+}
+
+/* Cart page */
+.cart-box {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+/* HEADER LAYOUT: logo left, search middle, login right */
+.header {
+    padding: 10px 20px;
+}
+
+/* Policy / info page readable container */
+.policy-content, .policy-content p, .policy-content ul {
+    color: #333;
+}
+.policy-content {
+    max-width: 900px;
+    margin: 18px auto;
+    padding: 22px;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    line-height: 1.65;
+}
+.policy-content h2 { margin-top: 0; }
+.policy-content h3 { margin-top: 18px; }
+.policy-content ul { margin-left: 1.2rem; }
+.policy-content li { margin-bottom: 8px; }
+
+/* Flex container for logo + search + login */
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* Ensure logo text is left-aligned and not centered */
+.logo h1 {
+    margin: 0;
+    text-align: left;
+}
+
+/* Search bar stretches between logo and login */
+.search-bar {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    max-width: 600px;
+}
+
+.search-bar input[type="text"] {
+    flex: 1;
+    padding: 8px 10px;
+    font-size: 14px;
+}
+
+.search-bar button {
+    padding: 8px 14px;
+    margin-left: 8px;
+    cursor: pointer;
+}
+
+/* Login button with profile icon and welcome text */
+.login-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background-color: #333;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.login-btn .profile-icon {
+    font-size: 16px;
+}
+
+/* AI BOOK RECOMMENDER SECTION */
+.ai-recommender {
+    padding: 40px 20px;
+    background-color: #f9f9ff;
+    text-align: center;
+    margin-top: 40px;
+}
+
+.ai-recommender h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.ai-recommender p {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+/* AI form */
+.ai-form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    max-width: 700px;
+    margin: 0 auto 30px auto;
+    flex-wrap: wrap;
+}
+
+.ai-form input[type="text"] {
+    flex: 1 1 300px;
+    padding: 10px 12px;
+    font-size: 14px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.ai-form button {
+    padding: 10px 25px;
+    font-size: 14px;
+    border: none;
+    border-radius: 4px;
+    background-color: #08a0f7;
+    color: #fff;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.ai-form button:hover {
+    background-color: #0f8ec9;
+}
+
+/* AI results reuse book grid, just add spacing */
+.ai-results {
+    margin-top: 30px;
+}
+
+.ai-no-results {
+    margin-top: 15px;
+    color: #999;
+    font-size: 16px;
+    padding: 40px 20px;
+}

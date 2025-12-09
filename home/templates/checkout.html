@@ -1,0 +1,45 @@
+{% load static %}
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Checkout - Choose Payment</title>
+  <link rel="stylesheet" href="{% static 'styles.css' %}">
+  <style>
+    .payments { max-width:900px; margin:30px auto; display:flex; flex-wrap:wrap; gap:14px; }
+    .pay-card { flex:1 1 240px; background:white; border-radius:10px; padding:16px; display:flex; align-items:center; gap:12px; border:2px solid #eee; cursor:pointer; }
+    .pay-card input { margin-right:8px; }
+    .pay-symbol { font-size:28px; width:48px; height:48px; display:flex; align-items:center; justify-content:center; background:#f4f6f9; border-radius:8px; }
+    .pay-name { font-weight:700; }
+    .pay-desc { color:#666; font-size:13px; }
+    .checkout-actions { max-width:900px; margin:20px auto; text-align:right; }
+    .btn-proceed { background:#f39c12; color:white; padding:12px 18px; border-radius:8px; text-decoration:none; border:none; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <section style="max-width:1100px;margin:20px auto;padding:20px;">
+    <h2>Choose Payment Method</h2>
+    <p>Select your preferred payment option below:</p>
+
+    <form method="post" action="{% url 'proceed_to_order' %}">
+      {% csrf_token %}
+      <div class="payments">
+        {% for pm in payment_methods %}
+          <label class="pay-card">
+            <input type="radio" name="payment_method" value="{{ pm.id }}" required>
+            <div class="pay-symbol">{{ pm.symbol }}</div>
+            <div>
+              <div class="pay-name">{{ pm.name }}</div>
+              <div class="pay-desc">Pay using {{ pm.name }}</div>
+            </div>
+          </label>
+        {% endfor %}
+      </div>
+
+      <div class="checkout-actions">
+        <button type="submit" class="btn-proceed">Proceed to Order</button>
+      </div>
+    </form>
+  </section>
+</body>
+</html>

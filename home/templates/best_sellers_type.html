@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ type|title }} Best Sellers</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<header class="header">
+    <div class="logo"><h1>𝓛𝓾𝓶𝓲𝓷𝓸𝓾𝓼 𝓟𝓪𝓰𝓮𝓼</h1></div>
+    <nav class="navbar">
+        <ul>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'categories' %}">Categories</a></li>
+            <li class="dropdown">
+                <a href="{% url 'best_sellers' %}">Best Sellers ▾</a>
+                <div class="dropdown-content">
+                    <a href="{% url 'best_sellers_type' 'top-10' %}">Top 10 Books</a>
+                    <a href="{% url 'best_sellers_type' 'most-reviewed' %}">Most Reviewed</a>
+                    <a href="{% url 'best_sellers_type' 'editors-choice' %}">Editor’s Choice</a>
+
+                </div>
+            </li>
+            <li><a href="{% url 'new_arrivals' %}">New Arrivals</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>{{ type|title }} Best Sellers</h2>
+    <p>Books under {{ type }} best sellers will be displayed here.</p>
+</section>
+
+{% comment %} If a view provides `books` (list of dicts), render them with add/buy forms {% endcomment %}
+{% if books %}
+<section class="books-grid">
+    {% for book in books %}
+    <div class="book-card">
+        <h3>{{ book.name }}</h3>
+        <p>{{ book.author }}</p>
+        <p>₹{{ book.price }}</p>
+        <div class="book-buttons">
+            <form action="{% url 'add_to_cart_post' %}" method="post" style="display:inline">
+                {% csrf_token %}
+                <input type="hidden" name="name" value="{{ book.name }}">
+                <input type="hidden" name="author" value="{{ book.author }}">
+                <input type="hidden" name="price" value="{{ book.price }}">
+                <input type="hidden" name="quantity" value="1">
+                <button type="submit" class="btn-cart">Add to Cart</button>
+            </form>
+
+            <form action="{% url 'buy_now_post' %}" method="post" style="display:inline">
+                {% csrf_token %}
+                <input type="hidden" name="name" value="{{ book.name }}">
+                <input type="hidden" name="author" value="{{ book.author }}">
+                <input type="hidden" name="price" value="{{ book.price }}">
+                <input type="hidden" name="quantity" value="1">
+                <button type="submit" class="btn-buy">Buy Now</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+</section>
+{% endif %}
+
+</body>
+</html>

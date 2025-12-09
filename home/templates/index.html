@@ -1,0 +1,442 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day Dreamers BookStore</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+
+<!----------------------- HEADER -------------------- -->
+<header class="header">
+    <div class="header-inner">
+        <div class="logo">
+            <h1>𝓛𝓾𝓶𝓲𝓷𝓸𝓾𝓼 𝓟𝓪𝓰𝓮𝓼</h1>
+        </div>
+
+        <form action="{% url 'search' %}" method="get" class="search-bar">
+            <input type="text" name="q" placeholder="Search for books, authors, categories..." value="{{ query|default:'' }}">
+            <button type="submit">Search</button>
+        </form>
+
+        <div class="account-area">
+            {% if user.is_authenticated %}
+                <div class="welcome-text"> <span>Welcome, {{ user.username }}</span> </div>
+                <div class="header-icons">
+                        <a href="{% url 'wishlist' %}" class="icon-btn wishlist-icon" title="Wishlist">💖</a>
+                        <a href="{% url 'view_cart' %}" class="icon-btn cart-icon" title="Cart">🛒</a>
+                    <a href="{% url 'logout' %}" class="icon-btn" title="Logout">Logout</a>
+                </div>
+            {% else %}
+                <div class="welcome-text"> <span>Welcome, Guest</span> </div>
+                <div class="header-icons">
+                    <a href="{% url 'register_page' %}" class="icon-btn" title="Register">Register</a>
+                    <a href="{% url 'login_page' %}" class="login-btn"><span class="profile-icon">👨‍💻</span></a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    <!-- NAVIGATION BAR -->
+
+    <nav class="navbar">
+    <ul>
+        <li><a href="{% url 'home' %}">Home</a></li>
+
+        <li class="dropdown">
+            <a href="{% url 'categories' %}">Categories ▾</a>
+            <div class="dropdown-content">
+                <a href="#">Fiction</a>
+                <a href="#">Non-Fiction</a>
+                <a href="#">Academics</a>
+                <a href="#">Children</a>
+                <a href="#">Comics & Graphic Novels</a>
+                <a href="#">Young Adults</a>
+                <a href="#">Languages</a>
+                <a href="#">Horror</a>
+                <a href="#">Romance</a>
+                <a href="#">Science</a>
+                <a href="#">Self-Help</a>
+                <a href="#">Mystery</a>
+                <a href="#">Adventure</a>
+                <a href="#">Poetry</a>
+            </div>
+        </li>
+
+        <li class="dropdown">
+            <a href="{% url 'best_sellers' %}">Best Sellers ▾</a>
+            <div class="dropdown-content">
+                <a href="#">Top 10 Books</a>
+                <a href="#">Most Reviewed</a>
+                <a href="#">Editor’s Choice</a>
+            </div>
+        </li>
+
+        <li class="dropdown">
+            <a href="{% url 'new_arrivals' %}">New Arrivals ▾</a>
+            <div class="dropdown-content">
+                <a href="#">Latest Fiction</a>
+                <a href="#">Latest Non-Fiction</a>
+                <a href="#">New Academic Books</a>
+            </div>
+        </li>
+
+        <li class="dropdown">
+            <a href="{% url 'login_page' %}">Login ▾</a>
+            <div class="dropdown-content">
+                <a href="{% url 'login_user' %}">User Login</a>
+            </div>
+        </li>
+
+        <li class="dropdown">
+            <a href="{% url 'cart' %}">Cart ▾</a>
+            <div class="dropdown-content">
+                <a href="{% url 'view_cart' %}">View Cart</a>
+                <a href="{% url 'saved_items' %}">Saved Items</a>
+                <a href="{% url 'wishlist' %}">Wishlist</a>
+            </div>
+        </li>
+    </ul>
+</nav>
+<!-- -------------------- HERO SECTION -------------------- -->
+<section class="hero">
+    <h2>Welcome to Luminous Pages BookStore</h2>
+    <p>Discover millions of books across all genres.</p>
+    <a class="btn-shop" href="{% url 'shop' %}">Shop Now</a>
+</section>
+
+<!-- -------------------- IMAGE SLIDER -------------------- -->
+<div class="slider">
+    <div class="slide fade">
+        <img src="{% static 'banner1.png' %}" alt="">
+    </div>
+    <div class="slide fade">
+        <img src="{% static 'banner2.png' %}" alt="">
+    </div>
+    <div class="slide fade">
+        <img src="{% static 'banner3.png' %}" alt="">
+    </div>
+</div>
+
+<!-- -------------------- CATEGORIES SECTION -------------------- -->
+<section class="categories">
+    <h2>Browse Categories</h2>
+
+    <a href="{% url 'fiction' %}" class="category-box">Fiction</a>
+    <a href="{% url 'nonfiction' %}" class="category-box">Non-Fiction</a>
+    <a href="{% url 'academics' %}" class="category-box">Academics</a>
+    <a href="{% url 'children' %}" class="category-box">Children</a>
+    <a href="{% url 'comics' %}" class="category-box">Comics & Graphic Novels</a>
+    <a href="{% url 'young_adults' %}" class="category-box">Young Adults</a>
+    <a href="{% url 'languages' %}" class="category-box">Languages</a>
+
+    <!-- Extra categories -->
+    <a href="{% url 'horror' %}" class="category-box">Horror</a>
+    <a href="{% url 'romance' %}" class="category-box">Romance</a>
+    <a href="{% url 'science' %}" class="category-box">Science</a>
+    <a href="{% url 'self_help' %}" class="category-box">Self-Help</a>
+    <a href="{% url 'mystery' %}" class="category-box">Mystery</a>
+    <a href="{% url 'adventure' %}" class="category-box">Adventure</a>
+    <a href="{% url 'poetry' %}" class="category-box">Poetry</a>
+</section>
+
+<!-- -------------------- FEATURED BOOKS -------------------- -->
+<section class="featured">
+    <h2>Featured Books</h2>
+
+    <div class="books-grid">
+
+        <div class="book-card">
+            <img src="{% static 'images/f1.png' %}" width="120" height="170">
+            <h3>The Silent Patient</h3>
+            <p>Alex Michaelides</p>
+            <p>₹499</p>
+            <div class="book-buttons">
+                <form action="{% url 'add_to_cart_post' %}" method="post" style="display:inline">
+                    {% csrf_token %}
+                    <input type="hidden" name="name" value="The Silent Patient">
+                    <input type="hidden" name="author" value="Alex Michaelides">
+                    <input type="hidden" name="price" value="499">
+                    <input type="hidden" name="quantity" value="1">
+                    <button type="submit" class="btn-cart">Add to Cart</button>
+                </form>
+                <form action="{% url 'buy_now_post' %}" method="post" style="display:inline">
+                    {% csrf_token %}
+                    <input type="hidden" name="name" value="The Silent Patient">
+                    <input type="hidden" name="author" value="Alex Michaelides">
+                    <input type="hidden" name="price" value="499">
+                    <input type="hidden" name="quantity" value="1">
+                    <button type="submit" class="btn-buy">Buy Now</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="book-card">
+            <img src="{% static 'images/f2.png' %}" width="120" height="170">
+            <h3>The Book Thief</h3>
+            <p>Markus Zusak</p>
+            <p>₹399</p>
+            <div class="book-buttons">
+                <form action="{% url 'add_to_cart_post' %}" method="post" style="display:inline">
+                    {% csrf_token %}
+                    <input type="hidden" name="name" value="The Book Thief">
+                    <input type="hidden" name="author" value="Markus Zusak">
+                    <input type="hidden" name="price" value="399">
+                    <input type="hidden" name="quantity" value="1">
+                    <button type="submit" class="btn-cart">Add to Cart</button>
+                </form>
+                <form action="{% url 'buy_now_post' %}" method="post" style="display:inline">
+                    {% csrf_token %}
+                    <input type="hidden" name="name" value="The Book Thief">
+                    <input type="hidden" name="author" value="Markus Zusak">
+                    <input type="hidden" name="price" value="399">
+                    <input type="hidden" name="quantity" value="1">
+                    <button type="submit" class="btn-buy">Buy Now</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="book-card">
+            <img src="{% static 'images/f3.png' %}" width="120" height="170">
+            <h3>The Night Circus</h3>
+            <p>Erin Morgenstern</p>
+            <p>₹450</p>
+            <div class="book-buttons">
+                <form action="{% url 'add_to_cart_post' %}" method="post" style="display:inline">
+                    {% csrf_token %}
+                    <input type="hidden" name="name" value="The Night Circus">
+                    <input type="hidden" name="author" value="Erin Morgenstern">
+                    <input type="hidden" name="price" value="450">
+                    <input type="hidden" name="quantity" value="1">
+                    <button type="submit" class="btn-cart">Add to Cart</button>
+                </form>
+                <form action="{% url 'buy_now_post' %}" method="post" style="display:inline">
+                    {% csrf_token %}
+                    <input type="hidden" name="name" value="The Night Circus">
+                    <input type="hidden" name="author" value="Erin Morgenstern">
+                    <input type="hidden" name="price" value="450">
+                    <input type="hidden" name="quantity" value="1">
+                    <button type="submit" class="btn-buy">Buy Now</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="book-card">
+            <img src="{% static 'images/f4.png' %}" width="120" height="170">
+            <h3>The Midnight Library</h3>
+            <p>Matt Haig</p>
+            <p>₹379</p>
+            <div class="book-buttons">
+                <form action="{% url 'add_to_cart_post' %}" method="post" style="display:inline">
+                    {% csrf_token %}
+                    <input type="hidden" name="name" value="The Midnight Library">
+                    <input type="hidden" name="author" value="Matt Haig">
+                    <input type="hidden" name="price" value="379">
+                    <input type="hidden" name="quantity" value="1">
+                    <button type="submit" class="btn-cart">Add to Cart</button>
+                </form>
+                <form action="{% url 'buy_now_post' %}" method="post" style="display:inline">
+                    {% csrf_token %}
+                    <input type="hidden" name="name" value="The Midnight Library">
+                    <input type="hidden" name="author" value="Matt Haig">
+                    <input type="hidden" name="price" value="379">
+                    <input type="hidden" name="quantity" value="1">
+                    <button type="submit" class="btn-buy">Buy Now</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- -------------------- NEW ARRIVALS -------------------- -->
+<section class="featured">
+    <h2>New Arrivals</h2>
+
+    <div class="books-grid">
+
+        <div class="book-card">
+            <img src="{% static 'images/n1.png' %}" width="120" height="170">
+            <h3>Atomic Habits</h3>
+            <p>James Clear</p>
+            <p>₹320</p>
+            <div class="book-buttons">
+                <button class="btn-cart">Add to Cart</button>
+                <button class="btn-buy">Buy Now</button>
+            </div>
+        </div>
+
+        <div class="book-card">
+            <img src="{% static 'images/n2.png' %}" width="120" height="170">
+            <h3>It Ends With Us</h3>
+            <p>Colleen Hoover</p>
+            <p>₹280</p>
+            <div class="book-buttons">
+                <button class="btn-cart">Add to Cart</button>
+                <button class="btn-buy">Buy Now</button>
+            </div>
+        </div>
+
+        <div class="book-card">
+            <img src="{% static 'images/n3.png' %}" width="120" height="170">
+            <h3>The Subtle Art of Not Giving a F*ck</h3>
+            <p>Mark Manson</p>
+            <p>₹350</p>
+            <div class="book-buttons">
+                <button class="btn-cart">Add to Cart</button>
+                <button class="btn-buy">Buy Now</button>
+            </div>
+        </div>
+
+        <div class="book-card">
+            <img src="{% static 'images/n4.png' %}" width="120" height="170">
+            <h3>Ikigai</h3>
+            <p>Héctor García</p>
+            <p>₹250</p>
+            <div class="book-buttons">
+                <button class="btn-cart">Add to Cart</button>
+                <button class="btn-buy">Buy Now</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- -------------------- BEST SELLERS -------------------- -->
+<section class="featured">
+    <h2>Best Sellers</h2>
+
+    <div class="books-grid">
+
+        <div class="book-card">
+            <img src="{% static 'images/bs1.png' %}" width="120" height="170">
+            <h3>The Alchemist</h3>
+            <p>Paulo Coelho</p>
+            <p>₹299</p>
+            <div class="book-buttons">
+                <button class="btn-cart">Add to Cart</button>
+                <button class="btn-buy">Buy Now</button>
+            </div>
+        </div>
+
+        <div class="book-card">
+            <img src="{% static 'images/bs2.png' %}" width="120" height="170">
+            <h3>The Silent Patient</h3>
+            <p>Alex Michaelides</p>
+            <p>₹349</p>
+            <div class="book-buttons">
+                <button class="btn-cart">Add to Cart</button>
+                <button class="btn-buy">Buy Now</button>
+            </div>
+        </div>
+
+        <div class="book-card">
+            <img src="{% static 'images/bs3.png' %}" width="120" height="170">
+            <h3>The Psychology of Money</h3>
+            <p>Morgan Housel</p>
+            <p>₹399</p>
+            <div class="book-buttons">
+                <button class="btn-cart">Add to Cart</button>
+                <button class="btn-buy">Buy Now</button>
+            </div>
+        </div>
+
+        <div class="book-card">
+            <img src="{% static 'images/bs4.png' %}" width="120" height="170">
+            <h3>The Hobbit</h3>
+            <p>J.R.R. Tolkien</p>
+            <p>₹450</p>
+            <div class="book-buttons">
+                <button class="btn-cart">Add to Cart</button>
+                <button class="btn-buy">Buy Now</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+<!-- -------------------- AI BOOK RECOMMENDER -------------------- -->
+<section class="ai-recommender">
+    <h2>AI Book Recommender</h2>
+    <p>Type a topic or interest, and let AI suggest books for you.</p>
+
+    <form action="{% url 'ai_recommend' %}" method="get" class="ai-form">
+        <input type="text" name="q" placeholder="e.g. productivity, data science, fantasy novels..." value="{{ query }}" required>
+        <button type="submit">Get AI Recommendations</button>
+    </form>
+
+    {% if recommendations %}
+        <div class="books-grid ai-results">
+            {% for book in recommendations %}
+                <div class="book-card">
+                    {% if book.image_url %}
+                        <img src="{{ book.image_url }}" width="120" height="170" alt="{{ book.title }}">
+                    {% else %}
+                        <div style="width: 120px; height: 170px; background: #f0f0f0; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 40px;">📖</div>
+                    {% endif %}
+                    <h3>{{ book.title }}</h3>
+                    <p>{{ book.author }}</p>
+                    <p>₹{{ book.price }}</p>
+                    <div class="book-buttons">
+                        <form action="{% url 'add_to_cart_post' %}" method="post" style="display:inline">
+                            {% csrf_token %}
+                            <input type="hidden" name="name" value="{{ book.title }}">
+                            <input type="hidden" name="author" value="{{ book.author }}">
+                            <input type="hidden" name="price" value="{{ book.price }}">
+                            <input type="hidden" name="quantity" value="1">
+                            <button type="submit" class="btn-cart">Add to Cart</button>
+                        </form>
+                        <form action="{% url 'buy_now_post' %}" method="post" style="display:inline">
+                            {% csrf_token %}
+                            <input type="hidden" name="name" value="{{ book.title }}">
+                            <input type="hidden" name="author" value="{{ book.author }}">
+                            <input type="hidden" name="price" value="{{ book.price }}">
+                            <input type="hidden" name="quantity" value="1">
+                            <button type="submit" class="btn-buy">Buy Now</button>
+                        </form>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% elif query %}
+        <p class="ai-no-results">No books found for "{{ query }}". Try another topic.</p>
+    {% endif %}
+</section>
+
+
+<!-- -------------------- FOOTER -------------------- -->
+<footer class="footer">
+    <p>© 2025 Luminous Pages BookStore</p>
+    <nav style="text-align:center; margin-top:6px;">
+        <a href="{% url 'privacy' %}">Privacy Policy</a> &nbsp;|&nbsp;
+        <a href="{% url 'terms' %}">Terms of Service</a> &nbsp;|&nbsp;
+        <a href="{% url 'about' %}">About Us</a> &nbsp;|&nbsp;
+        <a href="{% url 'contact' %}">Contact Us</a>
+    </nav>
+</footer>
+
+<!-- -------------------- SLIDER SCRIPT -------------------- -->
+<script>
+let slideIndex = 0;
+showSlides();
+
+function showSlides() {
+    let slides = document.getElementsByClassName("slide");
+
+    for (let i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+    }
+
+    slideIndex++;
+
+    if (slideIndex > slides.length) {
+        slideIndex = 1;
+    }
+
+    slides[slideIndex - 1].style.display = "block";
+
+    setTimeout(showSlides, 3000);
+    }
+</script>
+</body>
+</html>

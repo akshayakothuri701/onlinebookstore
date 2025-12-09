@@ -1,0 +1,104 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ type|title }} Books</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<header class="header">
+    <div class="header-inner">
+        <div class="left">
+            <div class="logo"><h1>𝓛𝓾𝓶𝓲𝓷𝓸𝓾𝓼 𝓟𝓪𝓰𝓮𝓼</h1></div>
+        </div>
+
+        <div class="center">
+            <nav class="navbar">
+                <ul>
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li class="dropdown">
+                        <a href="{% url 'categories' %}">Categories ▾</a>
+                        <div class="dropdown-content">
+                            <a href="{% url 'category_type' 'fiction' %}">Fiction</a>
+                            <a href="{% url 'category_type' 'nonfiction' %}">Non-Fiction</a>
+                            <a href="{% url 'category_type' 'academics' %}">Academics</a>
+                            <a href="{% url 'category_type' 'children' %}">Children</a>
+                            <a href="{% url 'category_type' 'comics' %}">Comics & Graphic Novels</a>
+                            <a href="{% url 'category_type' 'young_adults' %}">Young Adults</a>
+                            <a href="{% url 'category_type' 'languages' %}">Languages</a>
+                            <a href="{% url 'category_type' 'horror' %}">Horror</a>
+                            <a href="{% url 'category_type' 'romance' %}">Romance</a>
+                            <a href="{% url 'category_type' 'science' %}">Science</a>
+                            <a href="{% url 'category_type' 'self_help' %}">Self-Help</a>
+                            <a href="{% url 'category_type' 'mystery' %}">Mystery</a>
+                            <a href="{% url 'category_type' 'adventure' %}">Adventure</a>
+                            <a href="{% url 'category_type' 'poetry' %}">Poetry</a>
+                        </div>
+                    </li>
+                    <li><a href="{% url 'best_sellers' %}">Best Sellers</a></li>
+                    <li><a href="{% url 'new_arrivals' %}">New Arrivals</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="right account-area">
+            {% if user.is_authenticated %}
+                <div class="welcome-text"><span>Welcome, {{ user.username }}</span></div>
+                <div class="header-icons">
+                    <a href="{% url 'wishlist' %}" class="icon-btn wishlist-icon" title="Wishlist">💖</a>
+                    <a href="{% url 'view_cart' %}" class="icon-btn cart-icon" title="Cart">🛒</a>
+                    <a href="{% url 'logout' %}" class="icon-btn" title="Logout">Logout</a>
+                </div>
+            {% else %}
+                <div class="welcome-text"><span>Welcome, Guest</span></div>
+                <div class="header-icons">
+                    <a href="{% url 'register_page' %}" class="icon-btn" title="Register">Register</a>
+                    <a href="{% url 'login_page' %}" class="login-btn"><span class="profile-icon">👨‍💻</span></a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <h2>{{ type|title }} Books</h2>
+    <p>Books under the {{ type }} category will be displayed here.</p>
+</section>
+<section class="books-grid horizontal">
+    {% if books %}
+        {% for book in books %}
+            <div class="book-card">
+                {% if book.image_url %}
+                    <img src="{{ book.image_url }}" alt="{% if book.title %}{{ book.title }}{% else %}{{ book.name }}{% endif %}" class="book-cover">
+                {% else %}
+                    <div class="book-cover placeholder">📚</div>
+                {% endif %}
+                <h3>{% if book.title %}{{ book.title }}{% else %}{{ book.name }}{% endif %}</h3>
+                <p class="author">{{ book.author }}</p>
+                <p class="price">₹{{ book.price }}</p>
+                <div class="book-buttons">
+                    <form method="post" action="{% url 'add_to_cart_post' %}">{% csrf_token %}
+                        <input type="hidden" name="name" value="{% if book.title %}{{ book.title }}{% else %}{{ book.name }}{% endif %}">
+                        <input type="hidden" name="author" value="{{ book.author }}">
+                        <input type="hidden" name="price" value="{{ book.price }}">
+                        <button type="submit" class="btn-cart">Add to Cart</button>
+                    </form>
+                    <form method="post" action="{% url 'buy_now_post' %}">{% csrf_token %}
+                        <input type="hidden" name="name" value="{% if book.title %}{{ book.title }}{% else %}{{ book.name }}{% endif %}">
+                        <input type="hidden" name="author" value="{{ book.author }}">
+                        <input type="hidden" name="price" value="{{ book.price }}">
+                        <button type="submit" class="btn-buy">Buy Now</button>
+                    </form>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No books found for this category yet.</p>
+    {% endif %}
+</section>
+
+</body>
+</html>

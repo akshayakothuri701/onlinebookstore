@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Top 10 Best Sellers</title>
+    <link rel="stylesheet" href="{% static 'styles1.css' %}">
+</head>
+<body>
+
+<h1 class="page-title">🏆 Top 10 Best Sellers</h1>
+
+<section class="book-grid">
+    {% for book in books %}
+    <div class="book-card">
+        <img src="{% static 'images/' %}{{ book.image }}" alt="{{ book.name }}">
+        <h3>{{ book.name }}</h3>
+        <p>By {{ book.author }}</p>
+        <p class="price">₹{{ book.price }}</p>
+
+        {% if user.is_authenticated %}
+            <a class="btn" href="{% url 'add_to_cart' book.id %}">Add to Cart</a>
+            <a class="btn" href="{% url 'buy_now' book.id %}">Buy Now</a>
+        {% else %}
+            <a class="btn" href="{% url 'login_page' %}">Login to Purchase</a>
+        {% endif %}
+    </div>
+    {% endfor %}
+</section>
+
+</body>
+</html>

@@ -1,0 +1,441 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart - Luminous Pages</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+    <style>
+        /* Cart Page Specific Styling */
+        body {
+            background-color: #f5f5f5;
+        }
+
+        .cart-header {
+            background: linear-gradient(135deg, #08a0f7, #0f8ec9);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .cart-header h1 {
+            margin: 0;
+            font-size: 36px;
+            font-weight: bold;
+        }
+
+        .cart-header p {
+            margin: 10px 0 0 0;
+            opacity: 0.9;
+        }
+
+        .cart-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 80px 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .cart-empty h2 {
+            font-size: 28px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .cart-empty p {
+            font-size: 16px;
+            color: #999;
+            margin-bottom: 25px;
+        }
+
+        .btn-browse {
+            background: #3498db;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 15px;
+        }
+
+        .btn-browse:hover {
+            background: #2980b9;
+        }
+
+        .cart-main {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .cart-items {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 100px 1fr auto;
+            gap: 20px;
+            padding: 20px;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-image {
+            width: 100px;
+            height: 140px;
+            background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: #ccc;
+            text-align: center;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #222;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-author {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 10px;
+        }
+
+        .cart-item-price {
+            font-size: 16px;
+            color: #f39c12;
+            font-weight: bold;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .quantity-selector button {
+            background: #f0f0f0;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #666;
+        }
+
+        .quantity-selector button:hover {
+            background: #e0e0e0;
+        }
+
+        .quantity-selector input {
+            border: none;
+            width: 40px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .item-total {
+            font-size: 18px;
+            font-weight: bold;
+            color: #08a0f7;
+            min-width: 80px;
+            text-align: right;
+        }
+
+        .btn-remove {
+            background: #e74c3c;
+            color: white;
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .btn-remove:hover {
+            background: #c0392b;
+        }
+
+        /* Cart Summary */
+        .cart-summary {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            padding: 25px;
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        .summary-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #222;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 15px;
+            color: #666;
+        }
+
+        .summary-row.total {
+            border-top: 2px solid #eee;
+            padding-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #08a0f7;
+        }
+
+        .summary-row span:last-child {
+            font-weight: bold;
+            color: #222;
+        }
+
+        .summary-row.total span:last-child {
+            color: #08a0f7;
+        }
+
+        .btn-checkout {
+            width: 100%;
+            background: #f39c12;
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+
+        .btn-checkout:hover {
+            background: #d68910;
+        }
+
+        .btn-continue {
+            width: 100%;
+            background: #3498db;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            margin-top: 10px;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+        }
+
+        .btn-continue:hover {
+            background: #2980b9;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .cart-main {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-summary {
+                position: static;
+            }
+
+            .cart-item {
+                grid-template-columns: 80px 1fr;
+                gap: 15px;
+            }
+
+            .cart-item-image {
+                width: 80px;
+                height: 110px;
+            }
+
+            .cart-item-actions {
+                grid-column: 1 / -1;
+                flex-direction: row;
+                justify-content: space-between;
+                margin-top: 10px;
+            }
+
+            .item-total {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Header Navigation -->
+<header class="header">
+    <div class="header-inner">
+        <div class="logo">
+            <h1>𝓛𝓾𝓶𝓲𝓷𝓸𝓾𝓼 𝓟𝓪𝓰𝓮𝓼</h1>
+        </div>
+        <div class="search-bar">
+            <input type="text" placeholder="Search for books, authors, categories...">
+            <button>Search</button>
+        </div>
+        <a href="{% url 'login_page' %}" class="login-btn">
+            <span class="profile-icon">👨‍💻</span>
+            {% if user.is_authenticated %}
+            <span>Welcome, {{ user.username }}</span>
+            {% else %}
+            <span>Welcome, Guest</span>
+            {% endif %}
+        </a>
+    </div>
+    <nav class="navbar">
+        <ul>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li class="dropdown">
+                <a href="{% url 'categories' %}">Categories ▾</a>
+                <div class="dropdown-content">
+                    <a href="#">Fiction</a>
+                    <a href="#">Non-Fiction</a>
+                    <a href="#">Academics</a>
+                </div>
+            </li>
+            <li class="dropdown">
+                <a href="{% url 'best_sellers' %}">Best Sellers ▾</a>
+                <div class="dropdown-content">
+                    <a href="#">Top 10 Books</a>
+                    <a href="#">Most Reviewed</a>
+                </div>
+            </li>
+            <li><a href="{% url 'view_cart' %}">Cart 🛒</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- Cart Header -->
+<div class="cart-header">
+    <h1>🛒 Your Shopping Cart</h1>
+    <p>Review and manage your selected books</p>
+</div>
+
+<div class="cart-container">
+    {% if cart_items %}
+    <div class="cart-main">
+        <!-- Cart Items -->
+        <div class="cart-items">
+            {% for item in cart_items %}
+            <div class="cart-item">
+                <div class="cart-item-image">📖</div>
+                <div class="cart-item-info">
+                    <div class="cart-item-title">{{ item.book_name }}</div>
+                    <div class="cart-item-author">by {{ item.book_author }}</div>
+                    <div class="cart-item-price">₹{{ item.price }}</div>
+                </div>
+                <div class="cart-item-actions">
+                    <div class="quantity-selector">
+                        <button onclick="decreaseQty(this)">−</button>
+                        <input type="number" value="{{ item.quantity }}" min="1" readonly>
+                        <button onclick="increaseQty(this)">+</button>
+                    </div>
+                    <div class="item-total">₹{{ item.total_price }}</div>
+                    <form action="{% url 'remove_cart_item' item.id %}" method="post" style="margin:0">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-remove">Remove</button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Cart Summary -->
+        <div class="cart-summary">
+            <div class="summary-title">Order Summary</div>
+            
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span>₹{{ cart_total }}</span>
+            </div>
+            <div class="summary-row">
+                <span>Shipping</span>
+                <span style="color: #27ae60;">FREE</span>
+            </div>
+            <div class="summary-row">
+                <span>Tax (0%)</span>
+                <span>₹0</span>
+            </div>
+            
+            <div class="summary-row total">
+                <span>Total</span>
+                <span>₹{{ cart_total }}</span>
+            </div>
+
+            <a href="{% url 'checkout' %}" class="btn-checkout">Proceed to Checkout</a>
+            <a href="{% url 'home' %}" class="btn-continue">Continue Shopping</a>
+        </div>
+    </div>
+    {% else %}
+    <div class="cart-empty">
+        <h2>🛒 Your Cart is Empty</h2>
+        <p>You haven't added any books yet. Start exploring and add your favorite books!</p>
+        <a href="{% url 'home' %}" class="btn-browse">Browse Our Collection</a>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+function increaseQty(btn) {
+    let input = btn.parentElement.querySelector('input');
+    input.value = parseInt(input.value) + 1;
+}
+
+function decreaseQty(btn) {
+    let input = btn.parentElement.querySelector('input');
+    if (parseInt(input.value) > 1) {
+        input.value = parseInt(input.value) - 1;
+    }
+}
+</script>
+</body>
+</html>

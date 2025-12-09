@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Shop - Luminous Pages</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+<header class="header">
+    <div class="logo"><h1>𝓛𝓾𝓶𝓲𝓷𝓸𝓾𝓼 𝓟𝓪𝓰𝓮𝓼</h1></div>
+    <nav class="navbar">
+        <ul>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'categories' %}">Categories</a></li>
+            <li><a href="{% url 'view_cart' %}">Cart</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="shop-hero">
+    <h2>Shop — A Curated Pick From Each Category</h2>
+    <p>We picked one interesting book from each category for you.</p>
+</section>
+
+<section class="books-grid">
+    {% if books %}
+        {% for book in books %}
+            <div class="book-card">
+                {% if book.image_url %}
+                    <img src="{{ book.image_url }}" alt="{{ book.title }}" width="120" height="170">
+                {% else %}
+                    <div style="width:120px;height:170px;background:#eee;border-radius:6px;display:flex;align-items:center;justify-content:center;">📚</div>
+                {% endif %}
+                <h3>{{ book.title }}</h3>
+                <p class="author">{{ book.author }}</p>
+                <p class="price">₹{{ book.price }}</p>
+
+                <div class="book-buttons">
+                    <form action="{% url 'add_to_cart_post' %}" method="post" style="display:inline">{% csrf_token %}
+                        <input type="hidden" name="name" value="{{ book.title }}">
+                        <input type="hidden" name="author" value="{{ book.author }}">
+                        <input type="hidden" name="price" value="{{ book.price }}">
+                        <input type="hidden" name="quantity" value="1">
+                        <button type="submit" class="btn-cart">Add to Cart</button>
+                    </form>
+                    <form action="{% url 'buy_now_post' %}" method="post" style="display:inline">{% csrf_token %}
+                        <input type="hidden" name="name" value="{{ book.title }}">
+                        <input type="hidden" name="author" value="{{ book.author }}">
+                        <input type="hidden" name="price" value="{{ book.price }}">
+                        <input type="hidden" name="quantity" value="1">
+                        <button type="submit" class="btn-buy">Buy Now</button>
+                    </form>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No books to show.</p>
+    {% endif %}
+</section>
+
+</body>
+</html>

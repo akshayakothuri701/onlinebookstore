@@ -1,0 +1,70 @@
+{% load static %}
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Order Details</title>
+  <link rel="stylesheet" href="{% static 'styles.css' %}">
+  <style>
+    /* Opaque, card-like form so it is not transparent */
+    .order-wrap { max-width:900px; margin:24px auto; background:#ffffff; padding:22px; border-radius:12px; box-shadow:0 8px 30px rgba(0,0,0,0.08); border:1px solid rgba(0,0,0,0.04); }
+    .order-wrap h2 { margin-top:0; }
+    .order-form label{ display:block; margin-top:12px; font-weight:600; color:#333; }
+    .order-form input, .order-form textarea { width:100%; padding:12px; margin-top:6px; border:1px solid #e6e6e6; border-radius:8px; background:#fff; box-shadow:inset 0 1px 0 rgba(0,0,0,0.02); }
+    .order-form input:focus, .order-form textarea:focus { outline: none; border-color:#c8e1ff; box-shadow:0 0 0 4px rgba(56,144,255,0.06); }
+    .order-summary { margin-top:18px; background:#ffffff; padding:16px; border-radius:10px; border:1px solid #eef0f3; box-shadow:0 6px 18px rgba(15,23,42,0.06); color:#222; z-index:2; }
+    .order-summary ul { margin:0; padding-left:18px; color:#333; }
+    .order-summary li { margin-bottom:8px; }
+    .order-summary h4 { margin:0 0 10px 0; }
+    .place-btn { background:#27ae60; color:white; padding:12px 18px; border-radius:8px; border:none; cursor:pointer; box-shadow:0 4px 12px rgba(39,174,96,0.18); }
+    .messages { list-style:none; padding:0; margin:12px 0 0 0; }
+    .messages li { padding:8px 10px; border-radius:6px; margin-bottom:8px; }
+    .messages li.error { background:#ffe6e6; color:#9b1c1c; border:1px solid #f2c2c2; }
+    .messages li.success { background:#e9f9ee; color:#1b6f3a; border:1px solid #bfe6c9; }
+  </style>
+</head>
+<body>
+  <section class="order-wrap">
+    <h2>Delivery Details</h2>
+    <p>Payment method: <strong>{{ payment_method|default:'Not selected' }}</strong></p>
+
+    {% if messages %}
+      <ul class="messages">
+        {% for message in messages %}
+          <li class="{{ message.tags }}">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    <form class="order-form" method="post" action="{% url 'place_order' %}">
+      {% csrf_token %}
+      <label for="name">Full name</label>
+      <input id="name" name="name" required>
+
+      <label for="phone">Phone number</label>
+      <input id="phone" name="phone" required>
+
+      <label for="address">Delivery address</label>
+      <textarea id="address" name="address" rows="4" required></textarea>
+
+      <div class="order-summary">
+        <h4>Order Summary</h4>
+        {% if cart_items %}
+          <ul>
+            {% for item in cart_items %}
+              <li>{{ item.book_name }} — {{ item.quantity }} × ₹{{ item.price }}</li>
+            {% endfor %}
+          </ul>
+          <p><strong>Total: ₹{{ cart_total }}</strong></p>
+        {% else %}
+          <p>Your cart is empty.</p>
+        {% endif %}
+      </div>
+
+      <div style="margin-top:14px;text-align:right;">
+        <button type="submit" class="place-btn">Place Order</button>
+      </div>
+    </form>
+  </section>
+</body>
+</html>

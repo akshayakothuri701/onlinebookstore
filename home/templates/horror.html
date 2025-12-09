@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horror Books</title>
+    <link rel="stylesheet" href="{% static 'styles1.css' %}">
+</head>
+<body>
+    <header>
+        <h1>Horror Books</h1>
+        <nav>
+            <a href="{% url 'categories' %}">Back to Categories</a>
+        </nav>
+    </header>
+    <section class="book-list">
+        {% for book in books %}
+<div class="book-card">
+    <img src="{% static 'images/' %}{{ book.image }}" alt="{{ book.name }}">
+    <h3>{{ book.name }}</h3>
+    <p>by {{ book.author }}</p>
+    <p>₹{{ book.price }}</p>
+    <button>Buy Now</button>
+    <button>Add to Cart</button>
+</div>
+{% endfor %}
+
+    </section>
+</body>
+</html>

@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Day Dreamers BookStore</title>
+    <link rel="stylesheet" href="{% static 'styles1.css' %}">
+</head>
+<body>
+
+<!-- -------------------- HEADER -------------------- -->
+<header class="header">
+    <div class="logo">
+        <h1>𝓛𝓾𝓶𝓲𝓷𝓸𝓾𝓼 𝓟𝓪𝓰𝓮𝓼</h1>
+    </div>
+</header>
+
+<!-- -------------------- LOGIN SECTION -------------------- -->
+<section class="login-section">
+    <h2>Login to Your Account</h2>
+
+    <!-- Display error messages -->
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li class="{{ message.tags }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    
+    <form action="{% url 'login_user' %}" method="POST">
+        {% csrf_token %}
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" placeholder="Enter your username" required>
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p class="register-text">
+        New user? <a href="{% url 'register_page' %}">Register Here</a>
+    </p>
+</section>
+
+<!-- -------------------- FOOTER -------------------- -->
+<footer class="footer">
+    <p>© 2025 Day Dreamers BookStore</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Categories - Day Dreamers BookStore</title>
+    <link rel="stylesheet" href="{% static 'styles1.css' %}">
+</head>
+<body>
+
+<!-- NAV BAR -->
+<nav class="navbar">
+    <ul>
+        <li><a href="{% url 'home' %}">Home</a></li>
+
+        <li class="dropdown">
+            <a href="{% url 'categories' %}">Categories ▾</a>
+            <div class="dropdown-content">
+                <a href="{% url 'category_type' 'fiction' %}">Fiction</a>
+                <a href="{% url 'category_type' 'nonfiction' %}">NonFiction</a>
+                <a href="{% url 'category_type' 'academics' %}">Academics</a>
+                <a href="{% url 'category_type' 'children' %}">Children</a>
+                <a href="{% url 'category_type' 'comics' %}">Comics & Graphic Novels</a>
+                <a href="{% url 'category_type' 'young_adults' %}">Young Adults</a>
+                <a href="{% url 'category_type' 'languages' %}">Languages</a>
+                <a href="{% url 'category_type' 'horror' %}">Horror</a>
+                <a href="{% url 'category_type' 'romance' %}">Romance</a>
+                <a href="{% url 'category_type' 'science' %}">Science</a>
+                <a href="{% url 'category_type' 'self_help' %}">Self-Help</a>
+                <a href="{% url 'category_type' 'mystery' %}">Mystery</a>
+                <a href="{% url 'category_type' 'adventure' %}">Adventure</a>
+                <a href="{% url 'category_type' 'poetry' %}">Poetry</a>
+            </div>
+        </li>
+
+        <li class="dropdown">
+            <a href="{% url 'best_sellers' %}">Best Sellers ▾</a>
+            <div class="dropdown-content">
+                <a href="#">Top 10 Books</a>
+                <a href="#">Most Reviewed</a>
+                <a href="#">Editor’s Choice</a>
+            </div>
+        </li>
+
+        <li class="dropdown">
+            <a href="{% url 'new_arrivals' %}">New Arrivals ▾</a>
+            <div class="dropdown-content">
+                <a href="#">Latest Fiction</a>
+                <a href="#">Latest Non-Fiction</a>
+                <a href="#">New Academic Books</a>
+            </div>
+        </li>
+
+        <li><a href="{% url 'login_page' %}">Login</a></li>
+        <li><a href="{% url 'cart' %}">Cart</a></li>
+    </ul>
+</nav>
+
+<h1 class="page-title">📚 Categories</h1>
+<p style="text-align:center;">Browse books by your favourite genres</p>
+
+<!-- Types grid -->
+<section class="category-list">
+    <a class="category-item" href="{% url 'category_type' 'fiction' %}">Fiction</a>
+    <a class="category-item" href="{% url 'category_type' 'non-fiction' %}">Non-Fiction</a>
+    <a class="category-item" href="{% url 'category_type' 'academics' %}">Academics</a>
+    <a class="category-item" href="{% url 'category_type' 'children' %}">Children</a>
+    <a class="category-item" href="{% url 'category_type' 'comics' %}">Comics & Graphic Novels</a>
+    <a class="category-item" href="{% url 'category_type' 'young-adults' %}">Young Adults</a>
+    <a class="category-item" href="{% url 'category_type' 'languages' %}">Languages</a>
+    <a class="category-item" href="{% url 'category_type' 'horror' %}">Horror</a>
+    <a class="category-item" href="{% url 'category_type' 'romance' %}">Romance</a>
+    <a class="category-item" href="{% url 'category_type' 'science' %}">Science</a>
+    <a class="category-item" href="{% url 'category_type' 'self-help' %}">Self-Help</a>
+    <a class="category-item" href="{% url 'category_type' 'mystery' %}">Mystery</a>
+    <a class="category-item" href="{% url 'category_type' 'adventure' %}">Adventure</a>
+    <a class="category-item" href="{% url 'category_type' 'poetry' %}">Poetry</a>
+</section>
+
+</body>
+</html>
